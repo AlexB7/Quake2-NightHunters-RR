@@ -21,11 +21,11 @@ https://www.fragit.net/nighthunters/main.html
 
 ## Layout
 
-This folder is the rerelease game source
+`rerelease/` is the rerelease game source
 ([id-Software/quake2-rerelease-dll](https://github.com/id-Software/quake2-rerelease-dll),
-`rerelease/`) with Night Hunters added:
+`rerelease/`, Update 1, game API 2023) with Night Hunters added:
 
-* `nh/` holds the Night Hunters code. Each file says which original file it
+* `rerelease/nh/` holds the Night Hunters code. Each file says which original file it
   came from:
 
   | File | Original |
@@ -47,7 +47,7 @@ This folder is the rerelease game source
   to find every change. The base-game edits are in `g_local.h`, `bg_local.h`,
   `g_main.cpp`, `g_spawn.cpp`, `g_items.cpp`, `g_cmds.cpp`, `g_weapon.cpp`,
   `p_client.cpp`, `p_view.cpp`, `p_hud.cpp` and `p_weapon.cpp`.
-* `packaging/nhunters/` holds the files a server/player needs: the original
+* `rerelease/packaging/nhunters/` holds the files a server/player needs: the original
   `pak0.pak` (models, sounds, pics), `motd.txt`, `info.txt`, `autoexec.cfg`
   and an `nhserver.cfg` updated for the rerelease.
 
@@ -59,7 +59,7 @@ The Quake II Rerelease is a Windows program and loads `game_x64.dll`.
 
 1. Install the dependencies with vcpkg:
    `vcpkg install jsoncpp:x64-windows fmt:x64-windows`
-2. Open `game.sln` and build the `Release|x64` configuration.
+2. Open `rerelease\game.sln` and build the `Release|x64` configuration.
 
 The `nh\` files are already in `game.vcxproj`.
 
@@ -67,6 +67,7 @@ The `nh\` files are already in `game.vcxproj`.
 
 ```
 apt install g++ make libfmt-dev libjsoncpp-dev
+cd rerelease
 make            # build/release/game_x64.so
 make BUILD=debug
 ```
@@ -81,7 +82,7 @@ glibc), and a GCC export macro in `game.h`.
 1. Create a `nhunters` folder next to `baseq2` in your Quake II Rerelease
    install, or in your user folder
    (`%USERPROFILE%\Saved Games\Nightdive Studios\Quake II\nhunters`).
-2. Copy `game_x64.dll` and everything in `packaging/nhunters/` into it.
+2. Copy `game_x64.dll` and everything in `rerelease/packaging/nhunters/` into it.
 3. Start the game with `+set game nhunters +set deathmatch 1 +exec nhserver.cfg`
    (add `+set dedicated 1` for a dedicated server).
 
@@ -104,7 +105,7 @@ glibc), and a GCC export macro in `game.h`.
 | `infoman` | info computer |
 
 All the original server variables are supported; see
-`packaging/nhunters/nhserver.cfg`.
+`rerelease/packaging/nhunters/nhserver.cfg`.
 
 ## Differences from the original
 
